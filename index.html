@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MediClaim Guard | Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(135deg, #e0eafc, #cfdef3);
+      padding: 20px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      padding: 18px 25px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .logout {
+      background: #ff4d4d;
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .logout:hover {
+      background: #e60000;
+    }
+
+    /* Containers */
+    .container {
+      background: white;
+      margin-top: 25px;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    .container h2 {
+      margin-top: 0;
+      color: #203a43;
+    }
+
+    /* Form */
+    .form-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    input {
+      flex: 1;
+      min-width: 200px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0,123,255,0.5);
+    }
+
+    .submit {
+      margin-top: 15px;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .submit:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+    }
+
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th {
+      background: #203a43;
+      color: white;
+      padding: 12px;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+      background: #f1f7ff;
+    }
+
+    /* Status badges */
+    .valid {
+      color: green;
+      font-weight: bold;
+    }
+
+    .fraud {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body onload="checkAuth()">
+
+  <header>
+    <h1>MediClaim Guard – Fraud Detection Dashboard</h1>
+    <button class="logout" onclick="logout()">Logout</button>
+  </header>
+
+  <div class="container">
+    <h2>Submit Medical Claim</h2>
+
+    <div class="form-group">
+      <input type="text" id="patientId" placeholder="Patient ID">
+      <input type="number" id="amount" placeholder="Claim Amount">
+      <input type="text" id="medicalCode" placeholder="Medical Code">
+    </div>
+
+    <button class="submit" type="button" onclick="submitBill()">Submit Claim</button>
+
+    <p id="result"></p>
+<div id="loader" class="loader" style="display:none;">
+  ⏳ Processing claim using AI & Blockchain…
+</div>
+
+  </div>
+
+  <div class="container">
+    <h2>Fraud Alerts & Claim Status</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Patient ID</th>
+          <th>Amount</th>
+          <th>Medical Code</th>
+          <th>Status</th>
+          <th>Reason</th>
+        </tr>
+      </thead>
+      <tbody id="fraudTableBody"></tbody>
+    </table>
+  </div>
+  <div class="container">
+  <h2>Blockchain Transaction Ledger</h2>
+  <ul id="blockchainLog"></ul>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
